@@ -1,0 +1,15 @@
+javascript:(function(){
+    const imgs = [];
+    document.querySelectorAll('img[src], img[data-src], div[style*="background"]').forEach(el => {
+        let src = el.src || el.getAttribute('data-src') || el.getAttribute('data-lazy-src');
+        if (!src && el.style.backgroundImage) {
+            const match = el.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+            if (match) src = match[1];
+        }
+        if (src && !src.startsWith('data:')) imgs.push(src);
+    });
+    const unique = [...new Set(imgs)];
+    console.table(unique);
+    navigator.clipboard.writeText(unique.join('\n'));
+    alert('Found ' + unique.length + ' images. URLs copied to clipboard!');
+})();
